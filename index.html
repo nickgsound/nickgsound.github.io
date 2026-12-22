@@ -1,14 +1,14 @@
+```html
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nick g | game audio</title>
+<title>Nikita Gerasimov | Sound Designer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
   color-scheme: dark;
   --bg: #090a0a;
@@ -19,99 +19,362 @@
   --accent: #c8f169;
   --page: 1240px;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
 body {
-  min-height: 100%; background: var(--bg); color: var(--text);
-  font-family: 'Montserrat', Arial, sans-serif; overflow-x: hidden;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', Arial, sans-serif;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
+
 body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
-  background: radial-gradient(ellipse at 50% -20%, rgba(200,241,105,.075), transparent 48%);
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at 50% -20%,
+    rgba(200,241,105,.075),
+    transparent 48%
+  );
 }
-#canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: .5; }
+
+#canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .5;
+}
+
 .content {
-  position: relative; z-index: 2; display: flex; flex-direction: column;
-  align-items: stretch; width: min(calc(100% - 72px), var(--page));
-  margin: 0 auto; padding: 0 0 100px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(calc(100% - 72px), var(--page));
+  margin: 0 auto;
+  padding: 0 0 100px;
 }
+
+/* MAIN TITLE */
+
 h1 {
-  width: 100%; margin: 0; padding: clamp(38px, 5vw, 64px) 0 clamp(34px, 4vw, 48px);
-  font-family: "Manrope", sans-serif; font-size: clamp(2.8rem, 6.2vw, 5.6rem);
-  font-weight: 800; letter-spacing: -.095em; line-height: .88;
-  text-align: left; text-wrap: balance;
+  width: 100%;
+  margin: 0;
+  padding: clamp(42px, 4vw, 54px) 0 clamp(38px, 3.5vw, 46px);
+
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+
+  text-align: left;
+  text-wrap: balance;
 }
-.project-block, .demo-section {
-  width: 100%; max-width: none; margin: 0 0 clamp(54px, 6vw, 82px);
+
+/* PROJECT SECTIONS */
+
+.project-block,
+.demo-section {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 clamp(54px, 6vw, 82px);
 }
+
 .project-heading {
-  display: flex; align-items: center; gap: 18px;
-  font-family: "Space Grotesk", sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.8rem);
-  font-weight: 500; letter-spacing: -.055em; line-height: 1.08;
-  text-align: left; margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  text-align: left;
+
+  margin: 0 0 20px;
 }
+
 .project-heading::before {
-  content: ""; display: block; width: 7px; height: 7px; flex: 0 0 7px;
-  border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px rgba(200,241,105,.45);
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(200,241,105,.45);
 }
+
+/* TWO COLUMN LAYOUT */
+
 .projects-section {
-  display: grid; grid-template-columns: minmax(230px, .72fr) minmax(0, 1.75fr);
-  gap: clamp(24px, 4vw, 64px); align-items: start; width: 100%;
+  display: grid;
+  grid-template-columns: minmax(230px, .72fr) minmax(0, 1.75fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  width: 100%;
 }
-.project-info, .slider-container { min-width: 0; width: 100%; }
+
+.project-info,
+.slider-container {
+  min-width: 0;
+  width: 100%;
+}
+
+/* PROJECT DESCRIPTION */
+
 .project-text {
-  padding: 4px 0 4px 20px; border-left: 1px solid var(--line);
-  border-radius: 0; background: transparent; color: #b7bfba;
-  font-size: .84rem; font-weight: 400; line-height: 1.8;
+  padding: 4px 0 4px 20px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: #b7bfba;
+
+  font-size: .84rem;
+  font-weight: 400;
+  line-height: 1.8;
 }
+
 .project-text strong {
-  display: block; color: var(--text); font-weight: 600;
-  font-size: .91rem; line-height: 1.45; margin: 0 0 16px;
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: .91rem;
+  line-height: 1.45;
+  margin: 0 0 16px;
 }
-.project-text ul { padding-left: 16px; margin: 0; }
-.project-text li { padding-left: 3px; margin: 0 0 11px; }
-.project-text li::marker { color: var(--accent); font-size: .8em; }
-.project-text li:last-child { margin-bottom: 0; }
-.project-text li.highlight { color: var(--accent); font-weight: 500; }
-.slider { width: 100%; aspect-ratio: 16 / 9; background: #101313; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,.11); border-radius: 3px; }
-.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility .45s ease; }
-.slide.active { opacity: 1; visibility: visible; pointer-events: auto; }
-.slide iframe, .ambient-video-container .slider > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.controls { display: flex; gap: 9px; margin-top: 14px; justify-content: flex-end; }
+
+.project-text ul {
+  padding-left: 16px;
+  margin: 0;
+}
+
+.project-text li {
+  padding-left: 3px;
+  margin: 0 0 11px;
+}
+
+.project-text li::marker {
+  color: var(--accent);
+  font-size: .8em;
+}
+
+.project-text li:last-child {
+  margin-bottom: 0;
+}
+
+.project-text li.highlight {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* VIDEO SLIDERS */
+
+.slider {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101313;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 3px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.slide iframe,
+.ambient-video-container .slider > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+
 .controls button {
-  appearance: none; background: transparent; color: var(--muted);
-  border: 1px solid var(--line); padding: 10px 15px; border-radius: 2px;
-  font: 500 10px 'Montserrat', sans-serif; letter-spacing: .11em;
-  text-transform: uppercase; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+  appearance: none;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  border-radius: 2px;
+
+  font: 500 10px 'Montserrat', sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  transition: color .2s, border-color .2s, background .2s;
 }
-.controls button:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
-.ambient-video-container { width: 100%; max-width: none; margin: 0; }
-.demo-section { margin-bottom: 0; }
-.demo-section .project-heading { margin-bottom: 30px; }
+
+.controls button:hover {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* AMBIENCE */
+
+.ambient-video-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.demo-section {
+  margin-bottom: 0;
+}
+
+.demo-section .project-heading {
+  margin-bottom: 30px;
+}
+
+/* EMAIL BUTTON */
+
 .mail-icon {
-  position: fixed; right: 28px; bottom: 28px; top: auto; transform: none; z-index: 20;
-  width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
-  background: var(--accent); border: 1px solid var(--accent); border-radius: 50%;
-  color: #11150b; transition: transform .25s ease, box-shadow .25s ease;
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  top: auto;
+  transform: none;
+  z-index: 20;
+
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: #11150b;
+
+  transition: transform .25s ease, box-shadow .25s ease;
   box-shadow: 0 8px 30px rgba(0,0,0,.28);
 }
-.mail-icon:hover { background: #ddff9b; transform: translateY(-4px); box-shadow: 0 10px 34px rgba(200,241,105,.18); }
-.mail-icon svg { width: 21px; height: 21px; }
-@media (min-width: 1500px) { .content { width: min(calc(100% - 112px), 1320px); } }
-@media (max-width: 760px) {
-  .content { width: calc(100% - 36px); padding-bottom: 76px; }
-  h1 { padding: 58px 0 48px; font-size: clamp(2.7rem, 11vw, 4.5rem); }
-  .project-block, .demo-section { margin-bottom: 58px; }
-  .project-heading { margin-bottom: 17px; font-size: clamp(1.25rem, 6vw, 1.65rem); }
-  .projects-section { grid-template-columns: 1fr; gap: 24px; }
-  .project-text { font-size: .82rem; padding-left: 15px; }
-  .controls { justify-content: flex-start; margin-top: 11px; }
-  .controls button { padding: 10px 12px; font-size: 9px; }
-  .mail-icon { right: 17px; bottom: 17px; width: 46px; height: 46px; }
+
+.mail-icon:hover {
+  background: #ddff9b;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 34px rgba(200,241,105,.18);
 }
+
+.mail-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* LARGE SCREENS */
+
+@media (min-width: 1500px) {
+  .content {
+    width: min(calc(100% - 112px), 1320px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+  .content {
+    width: calc(100% - 36px);
+    padding-bottom: 76px;
+  }
+
+  h1 {
+    padding: 42px 0 38px;
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  .project-block,
+  .demo-section {
+    margin-bottom: 58px;
+  }
+
+  .project-heading {
+    margin-bottom: 17px;
+    font-size: clamp(1.25rem, 6vw, 1.65rem);
+  }
+
+  .projects-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .project-text {
+    font-size: .82rem;
+    padding-left: 15px;
+  }
+
+  .controls {
+    justify-content: flex-start;
+    margin-top: 11px;
+  }
+
+  .controls button {
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+
+  .mail-icon {
+    right: 17px;
+    bottom: 17px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 </style>
@@ -121,19 +384,30 @@ h1 {
 
 <canvas id="canvas"></canvas>
 
-<a href="mailto:nickgsound@gmail.com" class="mail-icon" aria-label="Email">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<a href="mailto:nickgsound@gmail.com"
+   class="mail-icon"
+   aria-label="Email">
+
+  <svg viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="2"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
     <rect x="2" y="4" width="20" height="16" rx="2"/>
     <path d="M22 6l-10 7L2 6"/>
+
   </svg>
+
 </a>
 
 <div class="content">
 
-<h1>Nick G | Sound Designer</h1>
+<h1>Nikita Gerasimov | Sound Designer</h1>
 
 
-<!-- ================= 2026 ================= -->
+<!-- ================= SOUND DESIGN REELS ================= -->
 
 <section class="project-block">
 
@@ -152,10 +426,9 @@ h1 {
 
           <li>Deadside (PC / PS5 / Xbox Series X|S)</li>
 
-           <li>World of Warships (PC / PS5 / Xbox Series X|S)</li>
+          <li>World of Warships (PC / PS5 / Xbox Series X|S)</li>
 
-           <li>Neodash (PC)</li>
-
+          <li>Neodash (PC)</li>
         </ul>
 
       </div>
@@ -167,22 +440,32 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/5ajrWi2oopM?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/5ajrWi2oopM?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
-        
-          <div class="slide">
-        <iframe src="https://www.youtube.com/embed/qpOcg3n6tN8?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
-      </div>
 
-      <div class="slide">
-        <iframe src="https://www.youtube.com/embed/qpOcg3n6tN8?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
-      </div>
+        <div class="slide">
+          <iframe
+            src="https://www.youtube.com/embed/qpOcg3n6tN8?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
+        </div>
 
-      <div class="slide">
-        <iframe src="https://www.youtube.com/embed/XDclM74ZV3g?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
-      </div>
+        <div class="slide">
+          <iframe
+            src="https://www.youtube.com/embed/qpOcg3n6tN8?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
+        </div>
 
-       
+        <div class="slide">
+          <iframe
+            src="https://www.youtube.com/embed/XDclM74ZV3g?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
+        </div>
 
       </div>
 
@@ -196,9 +479,9 @@ h1 {
   </div>
 
 </section>
-  
 
-<!-- ================= URINA ENGINE 5  ================= -->
+
+<!-- ================= UNREAL ENGINE 5 ================= -->
 
 <section class="project-block">
 
@@ -213,8 +496,20 @@ h1 {
         <strong>Lyra and Stackobot UE5 Implementation</strong>
 
         <ul>
-           <li>Full audio implementation for UE5 Stack-O-Bot featuring physics-driven SFX for interactive props and moving platforms, dynamic jetpack fuel alerts, custom occlusion triggers, and rich environmental ambience</li>
-          <li>Full FMOD implementation from scratch for UE5 Lyra featuring dynamic sidechaining, post-death mix snapshots, physical surface impacts, and a bullet flyby/supersonic crack system for a clean, punchy combat mix</li>
+
+          <li>
+            Full audio implementation for UE5 Stack-O-Bot featuring
+            physics-driven SFX for interactive props and moving platforms,
+            dynamic jetpack fuel alerts, custom occlusion triggers,
+            and rich environmental ambience
+          </li>
+
+          <li>
+            Full FMOD implementation from scratch for UE5 Lyra featuring
+            dynamic sidechaining, post-death mix snapshots, physical surface
+            impacts, and a bullet flyby/supersonic crack system for a clean,
+            punchy combat mix
+          </li>
 
         </ul>
 
@@ -227,12 +522,17 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/EZICdTHf7JE?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/EZICdTHf7JE?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
-        <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/xMZ0xYkWTGI?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
-          
+        <div class="slide">
+          <iframe
+            src="https://www.youtube.com/embed/xMZ0xYkWTGI?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
       </div>
@@ -264,11 +564,22 @@ h1 {
         <strong>Weltkrieg 1: Firestorm (iOS / Android)</strong>
 
         <ul>
-          <li>Lead Sound Designer for weapon audio, artillery, and explosions, focusing on impact, realism, and gameplay readability</li>
 
-          <li>Full FMOD integration, including event architecture, parameter-driven systems, mixing, and runtime optimization</li>
+          <li>
+            Lead Sound Designer for weapon audio, artillery, and explosions,
+            focusing on impact, realism, and gameplay readability
+          </li>
 
-          <li class="highlight">The audio reflects the project state as of December 2025; later changes were made without my involvement</li>
+          <li>
+            Full FMOD integration, including event architecture,
+            parameter-driven systems, mixing, and runtime optimization
+          </li>
+
+          <li class="highlight">
+            The audio reflects the project state as of December 2025;
+            later changes were made without my involvement
+          </li>
+
         </ul>
 
       </div>
@@ -280,11 +591,17 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/KjLBE7IVGGo?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/KjLBE7IVGGo?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
         <div class="slide">
-          <iframe src="https://www.youtube.com/embed/ZUR27avriBE?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/ZUR27avriBE?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
       </div>
@@ -301,7 +618,7 @@ h1 {
 </section>
 
 
-<!-- ================= DEADSide ================= -->
+<!-- ================= DEADside ================= -->
 
 <section class="project-block">
 
@@ -316,13 +633,28 @@ h1 {
         <strong>Deadside (PC / PS5 / Xbox Series X|S)</strong>
 
         <ul>
-          <li>Lead Sound Designer for the full project—created all game audio with a heavy focus on realistic, readable weapons, artillery, and explosions</li>
 
-          <li>Utilized Impulse Response (IR) reverberation to deliver realistic and dynamic spatial soundscapes</li>
+          <li>
+            Lead Sound Designer for the full project—created all game audio
+            with a heavy focus on realistic, readable weapons, artillery,
+            and explosions
+          </li>
 
-          <li>Fully implemented all audio within Unreal Engine, ensuring efficient production pipelines and high-quality audio integration</li>
+          <li>
+            Utilized Impulse Response (IR) reverberation to deliver
+            realistic and dynamic spatial soundscapes
+          </li>
 
-           <li class="highlight">The audio reflects the project state as of May 2023; later changes were made without my involvement</li>
+          <li>
+            Fully implemented all audio within Unreal Engine, ensuring
+            efficient production pipelines and high-quality audio integration
+          </li>
+
+          <li class="highlight">
+            The audio reflects the project state as of May 2023;
+            later changes were made without my involvement
+          </li>
+
         </ul>
 
       </div>
@@ -334,15 +666,24 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/e8rXW-cyFhE?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/e8rXW-cyFhE?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
         <div class="slide">
-          <iframe src="https://www.youtube.com/embed/vV7oKxI_5eA?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/vV7oKxI_5eA?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
         <div class="slide">
-          <iframe src="https://www.youtube.com/embed/uxe8Nhloq8s?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/uxe8Nhloq8s?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
       </div>
@@ -374,13 +715,27 @@ h1 {
         <strong>World of Warships (PC / PS5 / Xbox Series X|S)</strong>
 
         <ul>
-          <li>Senior Sound Designer for multi-platform release (PS4/5, Xbox One, iOS)</li>
 
-          <li>Collaborated with cross-disciplinary teams using Jira and Git version control</li>
+          <li>
+            Senior Sound Designer for multi-platform release
+            (PS4/5, Xbox One, iOS)
+          </li>
 
-          <li>Optimized Wwise audio pipeline for latest-gen consoles, PC, and mobile platforms</li>
+          <li>
+            Collaborated with cross-disciplinary teams using Jira
+            and Git version control
+          </li>
 
-          <li>Created and integrated ship weapon sounds, UI audio, and new gameplay mechanics (consoles)</li>
+          <li>
+            Optimized Wwise audio pipeline for latest-gen consoles,
+            PC, and mobile platforms
+          </li>
+
+          <li>
+            Created and integrated ship weapon sounds, UI audio,
+            and new gameplay mechanics (consoles)
+          </li>
+
         </ul>
 
       </div>
@@ -392,11 +747,17 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/DaAYwIFE4t4?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/DaAYwIFE4t4?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
         <div class="slide">
-          <iframe src="https://www.youtube.com/embed/i_aqQ3iGrQM?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/i_aqQ3iGrQM?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
       </div>
@@ -428,11 +789,21 @@ h1 {
         <strong>Neodash</strong>
 
         <ul>
-          <li>Lead Sound Designer for a UE4-based racing game featuring rhythm-synced, high-energy audio</li>
 
-          <li>Integrated reactive audio systems enhancing player immersion</li>
+          <li>
+            Lead Sound Designer for a UE4-based racing game
+            featuring rhythm-synced, high-energy audio
+          </li>
 
-          <li>Designed dynamic environmental sound responsive to gameplay and music</li>
+          <li>
+            Integrated reactive audio systems enhancing player immersion
+          </li>
+
+          <li>
+            Designed dynamic environmental sound responsive
+            to gameplay and music
+          </li>
+
         </ul>
 
       </div>
@@ -444,9 +815,17 @@ h1 {
       <div class="slider">
 
         <div class="slide active">
-          <iframe src="https://www.youtube.com/embed/U8FqwGK7aSg?rel=0&modestbranding=1&enablejsapi=1" allowfullscreen></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/U8FqwGK7aSg?rel=0&modestbranding=1&enablejsapi=1"
+            allowfullscreen>
+          </iframe>
         </div>
 
+      </div>
+
+      <div class="controls">
+        <button class="prev">previous video</button>
+        <button class="next">next video</button>
       </div>
 
     </div>
@@ -458,22 +837,69 @@ h1 {
 
 <!-- ================= AMBIENCE SOUND DESIGN ================= -->
 
-<section class="demo-section">
+<section class="project-block">
 
   <h2 class="project-heading">Ambience Sound Design</h2>
 
-  <div class="ambient-video-container">
-    <div class="slider">
-      <iframe
-        src="https://www.youtube.com/embed/y3ypSVOJoPw?rel=0&modestbranding=1"
-        title="Ambience Sound Design"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
+  <div class="projects-section">
+
+    <div class="project-info">
+
+      <div class="project-text">
+
+        <strong>Environmental Audio Design</strong>
+
+        <ul>
+
+          <li>
+            Designed and created an immersive ambient soundscape,
+            focusing on atmosphere, depth, and environmental storytelling
+          </li>
+
+          <li>
+            Combined layered environmental sounds and subtle audio details
+            to create a rich and believable sonic environment
+          </li>
+
+          <li>
+            Used spatial audio elements and carefully balanced sound layers
+            to enhance immersion and establish a distinct atmosphere
+          </li>
+
+        </ul>
+
+      </div>
+
     </div>
+
+    <div class="slider-container">
+
+      <div class="slider">
+
+        <div class="slide active">
+          <iframe
+            src="https://www.youtube.com/embed/y3ypSVOJoPw?rel=0&modestbranding=1&enablejsapi=1"
+            title="Ambience Sound Design"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+
+      <div class="controls">
+        <button class="prev">previous video</button>
+        <button class="next">next video</button>
+      </div>
+
+    </div>
+
   </div>
 
 </section>
+
+
+</div>
 
 
 <!-- ================= JAVASCRIPT ================= -->
@@ -493,11 +919,13 @@ document.querySelectorAll('.slider-container').forEach(container => {
   // Hide controls if there is only one video
 
   if (slides.length <= 1) {
+
     const controls = container.querySelector('.controls');
 
     if (controls) {
       controls.style.display = 'none';
     }
+
   }
 
   function showSlide(index) {
@@ -507,6 +935,7 @@ document.querySelectorAll('.slider-container').forEach(container => {
     const currentIframe = slides[current].querySelector('iframe');
 
     if (currentIframe) {
+
       currentIframe.contentWindow.postMessage(
         JSON.stringify({
           event: 'command',
@@ -515,6 +944,7 @@ document.querySelectorAll('.slider-container').forEach(container => {
         }),
         '*'
       );
+
     }
 
     // Change active video
@@ -530,11 +960,19 @@ document.querySelectorAll('.slider-container').forEach(container => {
   if (prevButton && nextButton) {
 
     prevButton.addEventListener('click', () => {
-      showSlide((current - 1 + slides.length) % slides.length);
+
+      showSlide(
+        (current - 1 + slides.length) % slides.length
+      );
+
     });
 
     nextButton.addEventListener('click', () => {
-      showSlide((current + 1) % slides.length);
+
+      showSlide(
+        (current + 1) % slides.length
+      );
+
     });
 
   }
@@ -573,7 +1011,10 @@ function createHexes() {
   canvas.width = width;
   canvas.height = height;
 
-  const rows = Math.ceil(height / (hexRadius * Math.sqrt(3) / 2)) + 3;
+  const rows = Math.ceil(
+    height / (hexRadius * Math.sqrt(3) / 2)
+  ) + 3;
+
   const cols = Math.ceil(width / hexSpacing) + 1;
 
   for (let y = 0; y < rows; y++) {
@@ -581,10 +1022,15 @@ function createHexes() {
     for (let x = 0; x < cols; x++) {
 
       hexes.push({
+
         x: x * hexSpacing + (y % 2 ? hexSpacing / 2 : 0),
+
         y: y * Math.sqrt(3) / 2 * hexRadius,
+
         offset: Math.random() * Math.PI * 2,
+
         scaleOffset: Math.random() * Math.PI * 2
+
       });
 
     }
@@ -598,11 +1044,21 @@ createHexes();
 window.addEventListener('resize', createHexes);
 
 window.addEventListener('mousemove', e => {
+
   mouse.x = e.clientX;
   mouse.y = e.clientY;
+
 });
 
-function drawHex(x, y, r, phase, highlight = 0, scale = 1, alphaScale = 1) {
+function drawHex(
+  x,
+  y,
+  r,
+  phase,
+  highlight = 0,
+  scale = 1,
+  alphaScale = 1
+) {
 
   ctx.beginPath();
 
@@ -614,19 +1070,27 @@ function drawHex(x, y, r, phase, highlight = 0, scale = 1, alphaScale = 1) {
     const py = y + r * Math.sin(angle) * scale;
 
     if (i === 0) {
+
       ctx.moveTo(px, py);
+
     } else {
+
       ctx.lineTo(px, py);
+
     }
 
   }
 
   ctx.closePath();
 
-  const alpha = (0.025 + 0.025 * Math.sin(phase) + highlight) * alphaScale;
+  const alpha = (
+    0.025 + 0.025 * Math.sin(phase) + highlight
+  ) * alphaScale;
 
   ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+
   ctx.lineWidth = 1;
+
   ctx.stroke();
 
 }
@@ -645,7 +1109,9 @@ function animate() {
     const distX = h.x + dx - mouse.x;
     const distY = h.y + dy - mouse.y;
 
-    const dist = Math.sqrt(distX * distX + distY * distY);
+    const dist = Math.sqrt(
+      distX * distX + distY * distY
+    );
 
     let repelX = 0;
     let repelY = 0;
@@ -666,7 +1132,9 @@ function animate() {
 
     }
 
-    const pulse = 0.05 * Math.sin(time * 3 + h.scaleOffset);
+    const pulse = 0.05 * Math.sin(
+      time * 3 + h.scaleOffset
+    );
 
     const alphaScale = Math.max(
       0,
@@ -695,3 +1163,4 @@ animate();
 
 </body>
 </html>
+```
